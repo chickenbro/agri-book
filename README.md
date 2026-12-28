@@ -35,3 +35,6 @@ See `docs/iot-contract.md` for proposed ingestion and boundary.
 - Journal-first content, horizontal type chips, on-demand filter/search, date grouping and purposeful empty states.
 - Faster mobile journal form, optional expanded material details, quick actions moved up on the mobile dashboard.
 - Static client assets versioned for PWA updates and precached for offline access. Existing local tenant data is unchanged.
+
+### v0.5 — IoT monitoring
+Device-scoped latest observations and detail screens; actual timestamp charts (24h/7d/30d/all), provenance filters, sample statistics, configured threshold bands, filtered CSV export. Soil analysis has separate plot/sample selection and per-element information; no agronomic deficiency inference. The gateway is still not connected; simulation and manual readings are explicitly labeled. Existing tenant storage is unchanged.
