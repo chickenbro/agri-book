@@ -3,7 +3,7 @@ const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const cache=new Map(),legacy={farm:'My Legacy Farm',plots:[{id:'oldplot',name:'Old plot',crop:'Coffee',area:2}],entries:[{id:'legacy-1',type:'water',date:'2026-12-01',plot:'oldplot',note:'legacy journal',amount:23,direction:'expense',time:'10:00'}],tasks:[]};cache.set('nongky-mvp-v1',JSON.stringify(legacy));
 const modal={innerHTML:'',open:false,showModal(){this.open=true},close(){this.open=false}},app={innerHTML:''},toast={classList:{add(){},remove(){}},textContent:''};
 const ctx=vm.createContext({console,structuredClone,crypto:require('node:crypto').webcrypto,navigator:{onLine:true},localStorage:{getItem:k=>cache.get(k)||null,setItem:(k,v)=>cache.set(k,v)},document:{title:'',querySelector:s=>({'#app':app,'#modal':modal,'#toast':toast}[s]||null),addEventListener(){}},window:{addEventListener(){}},scrollTo(){},setTimeout(){},clearTimeout(){},assert});
-const root=path.join(__dirname,'../public');vm.runInContext(fs.readFileSync(path.join(root,'platform.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'admin.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'pwa.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'ux.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'iot.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),ctx);
+const root=path.join(__dirname,'../public');vm.runInContext(fs.readFileSync(path.join(root,'i18n.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'platform.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'knowledge.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'admin.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'pwa.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'ux.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'iot.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),ctx);
 vm.runInContext(`
 assert.equal(db.farm,'My Legacy Farm');assert.equal(db.entries[0].id,'legacy-1');
 assert.equal(db.devices.length,2);
@@ -37,6 +37,23 @@ assert.ok(document.querySelector('#app').innerHTML.includes('Admin Board'));
 screen='journal';render();assert.ok(document.querySelector('#app').innerHTML.includes('category-strip'));assert.ok(document.querySelector('#app').innerHTML.includes('journal-summary'));
 uxSubmit({id:'journal-filter-form'},{query:'legacy',plot:'all',kind:'all',scope:'all'});assert.ok(document.querySelector('#app').innerHTML.includes('legacy journal'));assert.ok(document.querySelector('#app').innerHTML.includes('activity-card'));
 uxClick({clearjournal:''});assert.equal(journalQuery,'');
+assert.equal(blogPublished().length,6);
+screen='knowledge';render();assert.ok(appHtml().includes('Tưới nước theo độ ẩm đất'));
+blogClick({blogread:'soil-water'});assert.ok(appHtml().includes('Lưu sự kiện tưới'));
+setLocale('en');assert.equal(localStorage.getItem(LANG_KEY),'en');assert.equal(document.title,'Nông Ký · Farm Knowledge');
+assert.ok(decoded(appHtml()).includes('Irrigate using soil moisture'));assert.ok(decoded(appHtml()).includes('Efficient irrigation begins'));
+assert.equal(decoded(localeHTML('<h1>Nhật ký</h1><p>'+E('Nhật ký')+'</p>')),'<h1>Journal</h1><p>Nhật ký</p>');
+assert.ok(localeHTML('<option selected>Hộ gia đình</option>').includes('value="Hộ gia đình">Household'));
+screen='iot';render();assert.ok(decoded(appHtml()).includes('Soil moisture'));assert.ok(decoded(appHtml()).includes('Farm monitoring'));
+screen='journal';render();assert.ok(decoded(appHtml()).includes('Journal'));
+goAdmin('knowledge');assert.ok(decoded(appHtml()).includes('Knowledge management'));
+blogSubmit({id:'blog-editor',dataset:{id:''}},{category:'soil',crop:'Coffee',source:'https://example.com',status:'draft',viTitle:'Bài mới',viSummary:'Tóm tắt',viBody:'Nội dung',enTitle:'New post',enSummary:'Summary',enBody:'Body'});
+const added=blogPosts.find(a=>a.vi.title==='Bài mới');assert.ok(added);assert.ok(!blogPublished().some(a=>a.id===added.id));
+blogClick({blogtoggle:added.id});assert.ok(blogPublished().some(a=>a.id===added.id));assert.ok(loadBlog().some(a=>a.id===added.id&&a.status==='published'));
+goWorkspace(initial);screen='knowledge';blogArticle='';render();assert.ok(decoded(appHtml()).includes('New post'));
+setLocale('vi');assert.ok(appHtml().includes('Bài mới'));
+function appHtml(){return document.querySelector('#app').innerHTML}
+function decoded(s){return s.replace(/&#([0-9]+);/g,(_,n)=>String.fromCodePoint(Number(n)))}
 
 `,ctx);
-console.log('PASS: legacy migration, tenant CRUD/context, device registration, simulation, manual measurement, alerts, nutrient records, persistence and tenant isolation.');
+console.log('PASS: tenant isolation, IoT, localization, protected user data, bilingual blog draft/publish, and persistence.');

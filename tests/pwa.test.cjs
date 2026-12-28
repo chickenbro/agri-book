@@ -9,7 +9,7 @@ const context=vm.createContext({self,caches,URL,Response,fetch:async()=>{throw E
 vm.runInContext(fs.readFileSync(path.join(p,'sw.js'),'utf8'),context);
 let work;events.install({waitUntil:p=>work=p});await work;events.activate({waitUntil:p=>work=p});await work;
 events.fetch({request:{method:'GET',url:'https://demo.test/',mode:'navigate'},respondWith:p=>work=p});assert.equal((await work).body,'/');
-events.fetch({request:{method:'GET',url:'https://demo.test/admin.js?v=0.5.0',mode:'cors'},respondWith:p=>work=p});assert.equal((await work).body,'/admin.js?v=0.5.0');
+events.fetch({request:{method:'GET',url:'https://demo.test/admin.js?v=0.6.0',mode:'cors'},respondWith:p=>work=p});assert.equal((await work).body,'/admin.js?v=0.6.0');
 let intercepted=false;events.fetch({request:{method:'GET',url:'https://demo.test/api/private',mode:'cors'},respondWith:()=>intercepted=true});assert.equal(intercepted,false);
 console.log('PASS: client manifest, icon files, shell precache, offline navigation, and API cache exclusion.');
 })().catch(err=>{console.error(err);process.exit(1)});

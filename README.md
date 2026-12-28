@@ -38,3 +38,6 @@ See `docs/iot-contract.md` for proposed ingestion and boundary.
 
 ### v0.5 — IoT monitoring
 Device-scoped latest observations and detail screens; actual timestamp charts (24h/7d/30d/all), provenance filters, sample statistics, configured threshold bands, filtered CSV export. Soil analysis has separate plot/sample selection and per-element information; no agronomic deficiency inference. The gateway is still not connected; simulation and manual readings are explicitly labeled. Existing tenant storage is unchanged.
+
+### v0.6 — localization and Farm Knowledge
+Vietnamese/English locale is saved per browser and applies to client and admin presentation with localized number formats; stored farm records and IDs stay unchanged. The knowledge library contains six bilingual introductory articles with references, category filters, search and full article views. Admin Knowledge provides bilingual editing, draft/publish/unpublish and delete actions. New/edited articles persist locally and are visible across farm workspaces on the same device only; the bundled articles are deployed to everyone. A real shared CMS requires authenticated backend storage and editorial permissions.
