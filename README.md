@@ -20,3 +20,12 @@ This is **not secure server-side multi-tenancy**. The browser demo allows all lo
 ## Next architecture
 Tenant → Membership → Farm → Plot → Device → Sensor Reading; Farm → Journal / Task / Transaction / Lab Result.
 See `docs/iot-contract.md` for proposed ingestion and boundary.
+
+## v0.3.0 Enterprise Console & Client PWA
+
+- Admin Console: `/#admin` (or Admin Board in the client navigation). Routes: `#admin/overview`, `#admin/tenants`, `#admin/members`, `#admin/fleet`, `#admin/audit`, `#admin/governance`.
+- Tenant lifecycle and plan registry (no billing), local membership/role directory, cross-tenant device registry, local audit trail and enterprise readiness status.
+- Client: `/#workspace`. PWA start URL opens the client, installability manifest with 192/512/maskable icons, offline shell, device-local data, installation guidance in client Settings.
+- All previously stored v0.1/v0.2 data is retained; v0.3 adds membership and audit metadata in place. Audit events start when actions occur in v0.3; historical events are not fabricated.
+- Run checks: `node tests/platform.test.cjs` and `node tests/pwa.test.cjs`.
+- See `docs/enterprise-readiness.md` for the requirements before production. All admin actions in this prototype are local. Do not treat role selections as real access control.

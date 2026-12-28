@@ -3,7 +3,7 @@ const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const cache=new Map(),legacy={farm:'My Legacy Farm',plots:[{id:'oldplot',name:'Old plot',crop:'Coffee',area:2}],entries:[{id:'legacy-1',type:'water',date:'2026-12-01',plot:'oldplot',note:'legacy journal',amount:23,direction:'expense',time:'10:00'}],tasks:[]};cache.set('nongky-mvp-v1',JSON.stringify(legacy));
 const modal={innerHTML:'',open:false,showModal(){this.open=true},close(){this.open=false}},app={innerHTML:''},toast={classList:{add(){},remove(){}},textContent:''};
 const ctx=vm.createContext({console,structuredClone,crypto:require('node:crypto').webcrypto,navigator:{onLine:true},localStorage:{getItem:k=>cache.get(k)||null,setItem:(k,v)=>cache.set(k,v)},document:{title:'',querySelector:s=>({'#app':app,'#modal':modal,'#toast':toast}[s]||null),addEventListener(){}},window:{addEventListener(){}},scrollTo(){},setTimeout(){},clearTimeout(){},assert});
-const root=path.join(__dirname,'../public');vm.runInContext(fs.readFileSync(path.join(root,'platform.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),ctx);
+const root=path.join(__dirname,'../public');vm.runInContext(fs.readFileSync(path.join(root,'platform.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'admin.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'pwa.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),ctx);
 vm.runInContext(`
 assert.equal(db.farm,'My Legacy Farm');assert.equal(db.entries[0].id,'legacy-1');
 assert.equal(db.devices.length,2);
@@ -24,5 +24,14 @@ switchTenant(initial);assert.equal(db.entries[0].id,'legacy-1');assert.equal(db.
 screen='tenants';render();assert.ok(document.querySelector('#app').innerHTML.includes('Tenant Test'));
 switchTenant(newId);assert.equal(db.devices.length,1);assert.equal(db.nutrients.length,1);
 assert.equal(JSON.parse(localStorage.getItem(STORE_KEY)).active,newId);
+goAdmin();assert.ok(document.querySelector('#app').innerHTML.includes('Tổng quan nền tảng'));
+goAdmin('members');assert.ok(document.querySelector('#app').innerHTML.includes('Thành viên & vai trò'));
+adminSubmit({id:'member-form',dataset:{id:'',origin:newId}},{tenant:newId,name:'Worker',email:'worker@example.com',role:'worker',status:'active'});assert.equal(tenantStore.tenants[newId].members.length,2);
+assert.ok(tenantStore.audit.some(a=>a.tenantId===newId&&a.category==='Membership'));
+goAdmin('fleet');assert.ok(document.querySelector('#app').innerHTML.includes('D-001'));
+goAdmin('audit');assert.ok(document.querySelector('#app').innerHTML.includes('Thêm thành viên'));
+goWorkspace(initial);assert.equal(adminMode,false);assert.equal(tenantStore.active,initial);
+screen='settings';render();assert.ok(document.querySelector('#app').innerHTML.includes('Cài Nông Ký'));
+assert.ok(document.querySelector('#app').innerHTML.includes('Admin Board'));
 `,ctx);
 console.log('PASS: legacy migration, tenant CRUD/context, device registration, simulation, manual measurement, alerts, nutrient records, persistence and tenant isolation.');
