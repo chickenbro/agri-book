@@ -5,8 +5,8 @@ function normalizeTenant(data){
   return {...data,plots:Array.isArray(data.plots)?data.plots:[],entries:Array.isArray(data.entries)?data.entries:[],tasks:Array.isArray(data.tasks)?data.tasks:[],devices:Array.isArray(data.devices)?data.devices:[],readings:Array.isArray(data.readings)?data.readings:[],nutrients:Array.isArray(data.nutrients)?data.nutrients:[]};
 }
 function initPlatform(oldSeed){
-  try{const stored=JSON.parse(localStorage.getItem(STORE_KEY));if(stored?.version===2&&stored.tenants?.[stored.active]){Object.values(stored.tenants).forEach(t=>t.data=normalizeTenant(t.data));return stored}}catch{}
-  let old;try{old=JSON.parse(localStorage.getItem('nongky-mvp-v1'))}catch{}
+  try{const stored=mockStore.read(STORE_KEY);if(stored?.version===2&&stored.tenants?.[stored.active]){Object.values(stored.tenants).forEach(t=>t.data=normalizeTenant(t.data));return stored}}catch{}
+  let old;try{old=mockStore.read('nongky-mvp-v1')}catch{}
   let primary=normalizeTenant(old||structuredClone(oldSeed));
   const at=new Date().toISOString(), historical=Array.from({length:7},(_,i)=>({id:'sample-'+i,device:'soil-01',at:new Date(Date.now()-(6-i)*3600000).toISOString(),moisture:[39,42,47,53,50,46,44][i],soilTemp:[24.5,25.1,25.4,26.2,25.8,25.6,25.4][i],airTemp:[24,25,26,27,26,25,24][i],humidity:[77,75,72,70,74,76,78][i],ph:6.1,ec:.72,source:'simulation'}));
   primary.devices=[{id:'soil-01',name:'Trạm đất Lô A',code:'EA-01',plot:primary.plots[0]?.id||'',mode:'simulation',low:35,high:65,tempMax:36},{id:'weather-01',name:'Trạm khí hậu',code:'EA-02',plot:'',mode:'simulation',low:30,high:70,tempMax:36}];
@@ -14,15 +14,15 @@ function initPlatform(oldSeed){
   primary.nutrients=[{id:'sample-lab',plot:primary.plots[0]?.id||'',date:day(),method:'lab',source:'Mẫu minh họa — không phải kết quả đo thực',ca:320,mg:98,s:12,fe:32,zn:1.8,mn:14,cu:.7,b:.5,mo:null}];
   const sample2=blankTenant('Nông hộ mẫu Hòa Thắng');sample2.plots=[{id:'b1',name:'Lô sầu riêng',crop:'Sầu riêng Dona',area:1.2,stage:'Sinh trưởng',trees:145,year:2023,irrigation:'Nhỏ giọt'}];
   const root={version:2,active:'ea-kao',tenants:{'ea-kao':{profile:{id:'ea-kao',name:primary.farm,owner:'Phong',location:'Ea Kao, Đắk Lắk',type:'Hộ gia đình',status:'active',created:day()},data:primary},'hoa-thang-demo':{profile:{id:'hoa-thang-demo',name:sample2.farm,owner:'Nông hộ mẫu',location:'Hòa Thắng, Đắk Lắk',type:'Hộ gia đình',status:'active',created:day()},data:sample2}}};
-  try{localStorage.setItem(STORE_KEY,JSON.stringify(root))}catch{}
+  try{mockStore.write(STORE_KEY,root)}catch{}
   return root;
 }
 function profile(){return tenantStore.tenants[tenantStore.active].profile}
 function persistPlatform(){
   const current=tenantStore.tenants[tenantStore.active],previous=current.data,previousName=current.profile.name;current.data=normalizeTenant(db);current.profile.name=db.farm;
-  try{localStorage.setItem(STORE_KEY,JSON.stringify(tenantStore));return true}catch{current.data=previous;current.profile.name=previousName;toast('Không đủ bộ nhớ. Hãy xuất bản sao lưu.');return false}
+  try{mockStore.write(STORE_KEY,tenantStore);return true}catch{current.data=previous;current.profile.name=previousName;toast('Không đủ bộ nhớ. Hãy xuất bản sao lưu.');return false}
 }
-function saveRoot(){try{localStorage.setItem(STORE_KEY,JSON.stringify(tenantStore));return true}catch{toast('Không đủ bộ nhớ để lưu nông hộ.');return false}}
+function saveRoot(){try{mockStore.write(STORE_KEY,tenantStore);return true}catch{toast('Không đủ bộ nhớ để lưu nông hộ.');return false}}
 function switchTenant(id){
   if(id===tenantStore.active)return;
   const target=tenantStore.tenants[id];if(!target||target.profile.status!=='active'){toast('Nông hộ này chưa hoạt động.');return}
