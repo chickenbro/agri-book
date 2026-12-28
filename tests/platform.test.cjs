@@ -1,0 +1,28 @@
+const assert = require('node:assert/strict');
+const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const cache=new Map(),legacy={farm:'My Legacy Farm',plots:[{id:'oldplot',name:'Old plot',crop:'Coffee',area:2}],entries:[{id:'legacy-1',type:'water',date:'2026-12-01',plot:'oldplot',note:'legacy journal',amount:23,direction:'expense',time:'10:00'}],tasks:[]};cache.set('nongky-mvp-v1',JSON.stringify(legacy));
+const modal={innerHTML:'',open:false,showModal(){this.open=true},close(){this.open=false}},app={innerHTML:''},toast={classList:{add(){},remove(){}},textContent:''};
+const ctx=vm.createContext({console,structuredClone,crypto:require('node:crypto').webcrypto,navigator:{onLine:true},localStorage:{getItem:k=>cache.get(k)||null,setItem:(k,v)=>cache.set(k,v)},document:{title:'',querySelector:s=>({'#app':app,'#modal':modal,'#toast':toast}[s]||null),addEventListener(){}},window:{addEventListener(){}},scrollTo(){},setTimeout(){},clearTimeout(){},assert});
+const root=path.join(__dirname,'../public');vm.runInContext(fs.readFileSync(path.join(root,'platform.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'app.js'),'utf8'),ctx);
+vm.runInContext(`
+assert.equal(db.farm,'My Legacy Farm');assert.equal(db.entries[0].id,'legacy-1');
+assert.equal(db.devices.length,2);
+const initial=tenantStore.active;
+platformSubmit({id:'tenant-form',dataset:{}},{name:'Tenant Test',owner:'Test',location:'Demo',type:'Hộ gia đình',description:''});
+const newId=Object.keys(tenantStore.tenants).find(x=>x.startsWith('tenant-'));
+switchTenant(newId);assert.equal(db.entries.length,0);assert.equal(db.devices.length,0);assert.equal(db.plots.length,0);
+platformSubmit({id:'device-form',dataset:{}},{name:'Test device',code:'D-001',plot:'',mode:'simulation',low:'30',high:'70',tempMax:'36'});
+assert.equal(db.devices.length,1);
+simulateReading(db.devices[0].id);assert.equal(db.readings.length,1);
+platformSubmit({id:'record-form',dataset:{id:db.devices[0].id}},{moisture:'15',soilTemp:'',airTemp:'',humidity:'',ph:'',ec:''});
+assert.equal(db.readings.length,2);assert.equal(deviceAlerts().length,1);
+let nutrient={date:today,plot:'',method:'lab',source:'test lab',ca:'10',mg:'',s:'',fe:'',zn:'',mn:'',cu:'',b:'',mo:''};
+platformSubmit({id:'nutrient-form',dataset:{}},nutrient);assert.equal(db.nutrients.length,1);
+assert.equal(validateTenantExtra(db),true);
+screen='iot';render();assert.ok(document.querySelector('#app').innerHTML.includes('Test device'));
+switchTenant(initial);assert.equal(db.entries[0].id,'legacy-1');assert.equal(db.devices.length,2);assert.ok(!db.devices.some(x=>x.code==='D-001'));
+screen='tenants';render();assert.ok(document.querySelector('#app').innerHTML.includes('Tenant Test'));
+switchTenant(newId);assert.equal(db.devices.length,1);assert.equal(db.nutrients.length,1);
+assert.equal(JSON.parse(localStorage.getItem(STORE_KEY)).active,newId);
+`,ctx);
+console.log('PASS: legacy migration, tenant CRUD/context, device registration, simulation, manual measurement, alerts, nutrient records, persistence and tenant isolation.');

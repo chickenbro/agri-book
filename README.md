@@ -1,4 +1,22 @@
-# Nông Ký (Agri Book)
-Mobile-first Vietnamese farm journal MVP. Static PWA, no dependencies or API keys.
-Run locally: `python3 -m http.server 8080 --directory public`. Deploy with Vercel (output directory public).
-Features: local CRUD activity diary, plot management, tasks, expense/income totals, local JSON backup, offline service worker and optional browser speech recognition. Weather, map and AI assistant are clearly labeled demo placeholders. No account, server database or cross-device sync. Sample data is seeded on first load only. Records remain on the local browser; export a JSON backup before clearing storage.
+# Nông Ký (Agri Book) v0.2.0
+
+Mobile-first Vietnamese agricultural SaaS **prototype**, deployable as a static PWA. No API keys or cloud database are necessary for preview.
+
+## Run locally
+`python3 -m http.server 8080 --directory public`
+Vercel uses the `public` output directory.
+
+## Implemented
+- Household/tenant directory, create/edit/archive/restore, switch active workspace; search and aggregate household information.
+- Separate plot, journal, task, financial, device and measurement state per tenant. v0.1 local data migrates to Ea Kao tenant; new households start empty.
+- Enhanced journal with inputs, quantity/unit, operator; plots with stage, planting year, tree count and irrigation.
+- IoT fleet registration, per-device manual readings, explicitly simulated telemetry, customizable threshold alerts, recent history, CSV export.
+- Soil/air temperature and humidity, pH and EC; separate manually entered lab/calibrated results for Ca, Mg, S, Fe, Zn, Mn, Cu, B and Mo (mg/kg).
+- LocalStorage, per-tenant JSON backup, PWA service worker.
+
+## Security and production readiness
+This is **not secure server-side multi-tenancy**. The browser demo allows all local tenant records to be viewed by a user of the same browser; there is no authentication, authorization, cross-device sync or real IoT gateway. Use sample data only. Do not deploy as a real data platform without server-side authentication, tenant authorization, tenant-scoped storage and device authentication. No sensor values are live, except values manually entered by the user. Do not infer individual nutrient concentrations or fertilizer doses from pH/EC.
+
+## Next architecture
+Tenant → Membership → Farm → Plot → Device → Sensor Reading; Farm → Journal / Task / Transaction / Lab Result.
+See `docs/iot-contract.md` for proposed ingestion and boundary.
