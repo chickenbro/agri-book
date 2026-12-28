@@ -1,7 +1,7 @@
 {
   "name": "agri-book",
-  "version": "0.8.0",
-  "description": "N\u00f4ng K\u00fd client Next.js Pages Router mock",
+  "version": "0.9.0",
+  "description": "Nông Ký client Next.js Pages Router mock",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

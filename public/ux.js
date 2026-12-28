@@ -1,5 +1,7 @@
 /* v0.4 mobile-first client interface; semantic controls, compact journal. */
 const iconPaths={
+ camera:'<path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="4"/>',
+ diagnosis:'<path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="4"/>',
  knowledge:'<path d="M12 5v16M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/>',
  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
  journal:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4M3 7h3M3 12h3M3 17h3"/>',
@@ -32,7 +34,7 @@ function uiIcon(name,size=20){
 const activityIcons={fertilizer:'leaf',water:'water',prune:'prune',pest:'pest',care:'farm',harvest:'harvest',labor:'labor',sale:'finance',other:'journal'};
 function activityIcon(type,size=20){return uiIcon(activityIcons[type]||'journal',size)}
 function tenantBarV3(){
- return '<div class="workspace-bar client-workspace"><div class="workspace-brand"><img src="/icon.svg" alt="Nông Ký"><div class="workspace-context"><label class="context-label" for="tenant-switch">Nông hộ</label><div class="workspace-select"><select id="tenant-switch" aria-label="Chuyển nông hộ">'+Object.values(tenantStore.tenants).filter(t=>t.profile.status==='active').map(t=>'<option value="'+E(t.profile.id)+'" '+(tenantStore.active===t.profile.id?'selected':'')+'>'+E(t.profile.name)+'</option>').join('')+'</select>'+uiIcon('down',15)+'</div></div></div><div class="workspace-actions">'+localeSwitcher()+(!navigator.onLine?'<span class="offline-dot" title="Ngoại tuyến"></span>':'')+'<button class="admin-top-entry" data-adminboard title="Admin Board" aria-label="Admin Board">'+uiIcon('admin',18)+' <span>Admin Board</span></button></div></div>';
+ return '<div class="workspace-bar client-workspace"><div class="workspace-brand"><img src="/icon.svg" alt="Nông Ký"><div class="workspace-context"><label class="context-label" for="tenant-switch">Nông hộ</label><div class="workspace-select"><select id="tenant-switch" aria-label="Chuyển nông hộ">'+Object.values(tenantStore.tenants).filter(t=>t.profile.status==='active').map(t=>'<option value="'+E(t.profile.id)+'" '+(tenantStore.active===t.profile.id?'selected':'')+'>'+E(t.profile.name)+'</option>').join('')+'</select>'+uiIcon('down',15)+'</div></div></div><div class="workspace-actions">'+localeSwitcher()+notificationButton()+(!navigator.onLine?'<span class="offline-dot" title="Ngoại tuyến"></span>':'')+'<button class="admin-top-entry" data-adminboard title="Admin Board" aria-label="Admin Board">'+uiIcon('admin',18)+' <span>Admin Board</span></button></div></div>';
 }
 function journalFilterCount(){return Number(journalQuery!=='')+Number(journalPlot!=='all')+Number(filter!=='all')}
 function journalFilterModal(){

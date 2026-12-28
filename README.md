@@ -1,4 +1,4 @@
-# Nông Ký / Agri-Book Client v0.8.0
+# Nông Ký / Agri-Book Client v0.9.0
 Next.js 16 Pages Router frontend mock. No backend required. Admin Console is a separate app/repo.
 ## Run
 npm ci
@@ -12,3 +12,7 @@ No embedded Admin Console. NEXT_PUBLIC_ADMIN_URL is configured at build time; cl
 Real Pages Router route files and persistent React shell; existing interactive rendering runtime remains legacy DOM-driven for this migration to avoid losing behavior. mock-store.js keeps prior browser storage keys and data; same origin preserves existing records. Data from the old app on different origin requires explicit import/migration. PWA uses an offline shell; no server synchronization. Do not use the prototype with sensitive or production data. Admin and Client localStorage are separate when deployed at separate origins. They cannot share tenant state or publish changes until backend integration.
 ## Backend handoff
 Read docs/backend-contract.md and docs/ANTIGRAVITY-BACKEND-PROMPT.md. Contract is proposed, not implemented. See docs/legacy-history.md for previous feature history.
+
+## v0.9 UX
+Route transitions and progress, reduced motion support, severity-aware toast, local notification inbox with read state and actionable links. No push or live alerts.
+Photo-based crop inspection flow with local image preview, selected-symptom mock triage and per-tenant report history. No AI image inference, server upload or actual disease diagnosis. Photos are not retained in history.

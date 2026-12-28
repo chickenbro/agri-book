@@ -1,5 +1,5 @@
 /* Shared route adapter. Real Next pages use the Next router; standalone offline shell uses browser history. */
-const CLIENT_ROUTES=['home','journal','farm','finance','iot','knowledge','tenants','ai','settings','menu'];
+const CLIENT_ROUTES=['home','journal','farm','finance','iot','knowledge','diagnosis','tenants','ai','settings','menu'];
 const ADMIN_ROUTES=['overview','tenants','members','fleet','audit','knowledge','governance'];
 function safeSegment(v){try{return decodeURIComponent(v)}catch{return ''}}
 function clientPath(id){return id==='home'?'/workspace':'/workspace/'+id}

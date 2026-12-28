@@ -4,6 +4,9 @@ let locale='vi';
 try{if(localStorage.getItem(LANG_KEY)==='en')locale='en'}catch{}
 const currentLocale=()=>locale==='en'?'en-GB':'vi-VN';
 const dictionary=Object.fromEntries(`
+Chẩn đoán|Diagnosis
+Chẩn đoán sâu bệnh|Crop diagnosis
+Kiểm tra thông qua ảnh và triệu chứng|Inspection using a photo and symptoms
 Kỹ thuật canh tác và nông nghiệp thông minh|Cultivation techniques &amp; smart farming
 Quản trị nền tảng|Platform administration
 Chưa có địa chỉ|No address
