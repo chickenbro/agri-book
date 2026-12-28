@@ -29,3 +29,9 @@ See `docs/iot-contract.md` for proposed ingestion and boundary.
 - All previously stored v0.1/v0.2 data is retained; v0.3 adds membership and audit metadata in place. Audit events start when actions occur in v0.3; historical events are not fabricated.
 - Run checks: `node tests/platform.test.cjs` and `node tests/pwa.test.cjs`.
 - See `docs/enterprise-readiness.md` for the requirements before production. All admin actions in this prototype are local. Do not treat role selections as real access control.
+
+## v0.4.0 Mobile UX
+- Single compact tenant switch, outline navigation icons, smaller calendar and summary.
+- Journal-first content, horizontal type chips, on-demand filter/search, date grouping and purposeful empty states.
+- Faster mobile journal form, optional expanded material details, quick actions moved up on the mobile dashboard.
+- Static client assets versioned for PWA updates and precached for offline access. Existing local tenant data is unchanged.
