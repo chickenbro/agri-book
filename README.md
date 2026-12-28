@@ -41,3 +41,6 @@ Device-scoped latest observations and detail screens; actual timestamp charts (2
 
 ### v0.6 — localization and Farm Knowledge
 Vietnamese/English locale is saved per browser and applies to client and admin presentation with localized number formats; stored farm records and IDs stay unchanged. The knowledge library contains six bilingual introductory articles with references, category filters, search and full article views. Admin Knowledge provides bilingual editing, draft/publish/unpublish and delete actions. New/edited articles persist locally and are visible across farm workspaces on the same device only; the bundled articles are deployed to everyone. A real shared CMS requires authenticated backend storage and editorial permissions.
+
+### v0.7 — Category-first knowledge library
+Six bilingual categories display article counts and recent published posts. Each category has its own searchable article list and deep link; article pages show related posts in the same category. Admin can create or rename categories, manage grouped posts and remove empty categories. Existing local articles migrate without loss; one starter post on postharvest handling is added. Category and post edits remain device-local until a shared CMS is configured.

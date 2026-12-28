@@ -37,8 +37,12 @@ assert.ok(document.querySelector('#app').innerHTML.includes('Admin Board'));
 screen='journal';render();assert.ok(document.querySelector('#app').innerHTML.includes('category-strip'));assert.ok(document.querySelector('#app').innerHTML.includes('journal-summary'));
 uxSubmit({id:'journal-filter-form'},{query:'legacy',plot:'all',kind:'all',scope:'all'});assert.ok(document.querySelector('#app').innerHTML.includes('legacy journal'));assert.ok(document.querySelector('#app').innerHTML.includes('activity-card'));
 uxClick({clearjournal:''});assert.equal(journalQuery,'');
-assert.equal(blogPublished().length,6);
+assert.equal(blogPublished().length,7);
 screen='knowledge';render();assert.ok(appHtml().includes('Tưới nước theo độ ẩm đất'));
+assert.ok(appHtml().includes('knowledge-category-grid'));
+blogClick({blogcat:'cultivation'});assert.equal(blogCategory,'cultivation');assert.ok(appHtml().includes('Tỉa cành cà phê Robusta'));assert.ok(!appHtml().includes('Tưới nước theo độ ẩm đất'));
+blogClick({blogread:'robusta-pruning'});assert.ok(appHtml().includes('Bài viết cùng chuyên mục'));assert.ok(appHtml().includes('Quản lý thoát nước'));
+assert.equal(blogRoute('#workspace/knowledge/category/water'),true);assert.equal(blogCategory,'water');assert.equal(blogArticle,'');
 blogClick({blogread:'soil-water'});assert.ok(appHtml().includes('Lưu sự kiện tưới'));
 setLocale('en');assert.equal(localStorage.getItem(LANG_KEY),'en');assert.equal(document.title,'Nông Ký · Farm Knowledge');
 assert.ok(decoded(appHtml()).includes('Irrigate using soil moisture'));assert.ok(decoded(appHtml()).includes('Efficient irrigation begins'));
@@ -50,7 +54,13 @@ goAdmin('knowledge');assert.ok(decoded(appHtml()).includes('Knowledge management
 blogSubmit({id:'blog-editor',dataset:{id:''}},{category:'soil',crop:'Coffee',source:'https://example.com',status:'draft',viTitle:'Bài mới',viSummary:'Tóm tắt',viBody:'Nội dung',enTitle:'New post',enSummary:'Summary',enBody:'Body'});
 const added=blogPosts.find(a=>a.vi.title==='Bài mới');assert.ok(added);assert.ok(!blogPublished().some(a=>a.id===added.id));
 blogClick({blogtoggle:added.id});assert.ok(blogPublished().some(a=>a.id===added.id));assert.ok(loadBlog().some(a=>a.id===added.id&&a.status==='published'));
-goWorkspace(initial);screen='knowledge';blogArticle='';render();assert.ok(decoded(appHtml()).includes('New post'));
+blogClick({blogadminview:'categories'});assert.ok(decoded(appHtml()).includes('Knowledge categories'));
+blogSubmit({id:'blog-category-editor',dataset:{id:''}},{viName:'Cây ăn quả',enName:'Fruit trees',viDesc:'Kỹ thuật',enDesc:'Techniques',icon:'leaf'});
+const newCat=blogCategories.find(c=>c[1]==='Cây ăn quả');assert.ok(newCat);assert.ok(loadBlogState().categories.some(c=>c[0]===newCat[0]));
+blogClick({blogadmincat:newCat[0]});assert.equal(blogAdminCategory,newCat[0]);assert.equal(blogAdminView,'articles');
+blogClick({blognewcat:newCat[0]});assert.ok(document.querySelector('#modal').innerHTML.includes(newCat[0]+'" selected'));document.querySelector('#modal').close();
+const snapshot=JSON.parse(localStorage.getItem(BLOG_KEY));localStorage.setItem(BLOG_KEY,JSON.stringify({version:1,posts:snapshot.posts.filter(a=>a.id!=='coffee-postharvest')}));assert.ok(loadBlogState().posts.some(a=>a.id==='coffee-postharvest'));assert.ok(loadBlogState().posts.some(a=>a.id===added.id));localStorage.setItem(BLOG_KEY,JSON.stringify(snapshot));
+goWorkspace(initial);screen='knowledge';blogNavigate('all');assert.ok(decoded(appHtml()).includes('New post'));
 setLocale('vi');assert.ok(appHtml().includes('Bài mới'));
 function appHtml(){return document.querySelector('#app').innerHTML}
 function decoded(s){return s.replace(/&#([0-9]+);/g,(_,n)=>String.fromCodePoint(Number(n)))}
