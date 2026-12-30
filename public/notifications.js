@@ -20,7 +20,7 @@ function notifItems(){
  const out=[];
  if(adminMode){
   for(const a of (tenantStore.audit||[]).slice(0,25))out.push({id:'audit:'+a.id,kind:'activity',level:'info',title:a.action,body:a.category+' · '+(tenantStore.tenants[a.tenantId]?.profile.name||nText('Nền tảng','Platform')),at:a.at,route:'audit'});
-  for(const {t,d} of fleetRows().filter(x=>x.d.mode!=='simulation').slice(0,20))out.push({id:'fleet:'+t.profile.id+':'+d.id,kind:'alerts',level:'warning',title:d.name,body:nText('Thiết bị chưa kết nối gateway trong bản mock.','Gateway is not connected in this mock.')+' · '+t.profile.name,route:'fleet'});
+  for(const {t,d} of fleetRows().filter(x=>x.d.mode!=='simulation').slice(0,20))out.push({id:'fleet:'+t.profile.id+':'+d.id,kind:'alerts',level:'warning',title:d.name,body:nText('Thiết bị chưa kết nối bộ thu dữ liệu trong bản mô phỏng.','Gateway is not connected in this mock.')+' · '+t.profile.name,route:'fleet'});
  }else{
   for(const a of deviceAlerts())out.push({id:'sensor:'+a.device+':'+a.at+':'+a.text.split(' ')[0],kind:'alerts',level:'warning',title:a.name,body:a.text+' · '+(a.source==='simulation'?nText('Dữ liệu mô phỏng','Simulated data'):nText('Bản đo nhập tay','Manual reading')),at:a.at,route:'iot'});
   for(const t of db.tasks.filter(t=>!t.done).slice(0,30))out.push({id:'task:'+t.id,kind:'tasks',level:'info',title:t.name,body:nText('Công việc chưa hoàn thành','Pending farm task')+' · '+plotName(t.plot),route:'farm'});

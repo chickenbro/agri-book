@@ -8,3 +8,17 @@ const gif='data:image/png;base64,'+Buffer.from([137,80,78,71,13,10,26,10,0,0,0,0
 assert.equal(d.createRequest({mode:'diagnosis',image:gif,crop:'coffee'}).at(-1).content[1].type,'image_url');
 console.log('PASS: DeepSeek message constraints, image validation, allowlist, vision request format');
 const {aiMarkdown}=require('../public/ai-live.js');const rendered=aiMarkdown('## Quan sát\n- **Vàng lá**\n- *Nhẹ*\n\n<script>alert(1)</script>');assert(rendered.includes('<h3>Quan sát</h3>'));assert(rendered.includes('<ul><li><strong>Vàng lá</strong></li>'));assert(rendered.includes('&lt;script&gt;'));assert(!rendered.includes('<script>'));assert.equal(d.tokenLimit('diagnosis'),650);assert.equal(d.tokenLimit('chat'),850);console.log('PASS concise AI token budgets and escaped Markdown formatting');
+const vi=d.createRequest({mode:'diagnosis',locale:'vi',image:gif});
+assert(vi[0].content.includes('## Dấu hiệu quan sát')&&vi[0].content.includes('## Nguyên nhân có thể')&&vi[0].content.includes('## Việc cần làm'));
+assert(vi[0].content.includes('không pha tiếng Anh'));
+assert(vi.at(-1).content[0].text.startsWith('Cây trồng:'));
+const en=d.createRequest({mode:'diagnosis',locale:'en',image:gif});assert(en[0].content.includes('Observations'));assert(en.at(-1).content[0].text.startsWith('Crop:'));
+const old=aiMarkdown('## Observations\n- **Vàng lá**\n\n**Possible causes:**\n- Thiếu dinh dưỡng\n\nNext steps\n- Kiểm tra đất','vi');
+assert(old.includes('<h3>Dấu hiệu quan sát</h3>'));assert(old.includes('<h3>Nguyên nhân có thể</h3>'));assert(old.includes('<h3>Việc cần làm</h3>'));assert(!old.includes('Observations'));assert(aiMarkdown('## Observations\n- Yellow leaves','en').includes('Observations'));console.log('PASS Vietnamese prompts, legacy localized headings, English mode');
+const multi=d.createRequest({mode:'diagnosis',locale:'vi',images:Array(5).fill(gif)});
+assert.equal(multi.at(-1).content.filter(x=>x.type==='image_url').length,5);
+assert.equal(d.createRequest({mode:'diagnosis',images:Array(6).fill(gif)}),null);
+assert.equal(d.createRequest({mode:'diagnosis',images:[]}),null);
+assert.equal(d.createRequest({mode:'diagnosis',images:[gif,'https://invalid.example/photo.jpg']}),null);
+assert.equal(d.createRequest({mode:'diagnosis',images:Array(5).fill('data:image/png;base64,'+'A'.repeat(620000))}),null);
+console.log('PASS five image limit, validation and total payload budget');

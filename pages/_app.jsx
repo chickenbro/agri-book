@@ -4,7 +4,7 @@ import {useEffect} from "react";
 import {signOut} from "next-auth/react";
 import RoutePage from "../components/RoutePage";
 const KIND = "client";
-const VERSION = "0.16.1";
+const VERSION = "0.16.2";
 const scripts = ["routing","mock-store","auth-ui","pagination","covers","i18n","platform","knowledge","client-core","pwa","ux","iot","notifications","diagnosis","history","simulation","operations","finance","ai-live","app"];
 let bootPromise;
 function boot(){

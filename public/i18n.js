@@ -37,7 +37,7 @@ Tri thức Nhà Nông|Farm Knowledge
 Quản lý nông nghiệp|Farm management
 QUẢN LÝ CANH TÁC|FARM MANAGEMENT
 QUẢN TRỊ NỀN TẢNG|PLATFORM ADMINISTRATION
-Quản trị demo|Demo administrator
+Quản trị mô phỏng|Demo administrator
 Lưu trên thiết bị|Stored on device
 Lưu trên máy|Stored locally
 Quản lý dữ liệu|Manage data
@@ -219,7 +219,7 @@ Phiên bản|Version
 Quản lý nông hộ và tiện ích|Farm management and utilities
 Quản lý doanh thu và chi phí|Manage revenue and expenses
 Quản lý nông hộ|Manage farms
-Hồ sơ và chuyển workspace|Profiles and workspace switching
+Hồ sơ và chuyển nông hộ|Profiles and workspace switching
 Hỗ trợ theo dữ liệu nông hộ|Help based on farm data
 PWA, sao lưu và dữ liệu|PWA, backups and data
 Ngôn ngữ|Language
@@ -240,10 +240,10 @@ Thiết bị của nông hộ|Farm devices
 Đăng ký|Register
 Mô phỏng đo|Simulate reading
 Mô phỏng|Simulation
-Chờ gateway|Awaiting gateway
-Chưa kết nối gateway|Gateway not connected
+Chờ bộ thu dữ liệu|Awaiting gateway
+Chưa kết nối bộ thu dữ liệu|Gateway not connected
 Chưa kết nối|Not connected
-Chưa có gateway|No gateway connected
+Chưa có bộ thu dữ liệu|No gateway connected
 Cảnh báo theo ngưỡng|Threshold alerts
 Cảnh báo|Alerts
 cảnh báo theo ngưỡng|threshold alerts
@@ -361,13 +361,13 @@ Lưu kết quả|Save results
 Tên thiết bị|Device name
 Mã thiết bị|Device code
 Nguồn dữ liệu|Data source
-Thiết bị thật — chờ gateway|Physical device — awaiting gateway
+Thiết bị thật — chờ bộ thu dữ liệu|Physical device — awaiting gateway
 Mô phỏng để thử nghiệm|Simulation for testing
 Ngưỡng cảnh báo (tự cấu hình)|User-configured alert thresholds
 Ẩm đất thấp (%)|Low soil moisture (%)
 Ẩm đất cao (%)|High soil moisture (%)
 Nhiệt độ không khí cao (°C)|High air temperature (°C)
-Định danh dự kiến cho gateway MQTT|Proposed MQTT gateway identity
+Định danh dự kiến cho bộ thu dữ liệu MQTT|Proposed MQTT gateway identity
 Chưa có broker hoặc credential thực tế.|No live broker or credentials.
 Lưu thiết bị|Save device
 Xóa thiết bị và bản đo|Delete device and readings
@@ -385,7 +385,7 @@ Tất cả hồ sơ|All records
 Ngưng hoạt động|Inactive
 Lưu trữ|Archived
 Đã lưu trữ|Archived
-Có thể chuyển workspace|Workspace available
+Có thể chuyển không gian dữ liệu|Workspace available
 Tổng lô đang hoạt động|Total active plots
 Chọn một nông hộ để mở nhật ký, tài chính và thiết bị của riêng hộ đó.|Choose a farm to open its own journal, finances and devices.
 Tìm tên, chủ hộ, địa phương...|Search name, owner, location...
@@ -395,7 +395,7 @@ Chưa có địa chỉ|No address
 Chưa có chủ hộ|No owner
 Mã|ID
 Đang chọn|Selected
-Mở workspace|Open workspace
+Mở không gian dữ liệu|Open workspace
 Hồ sơ nông hộ|Farm profile
 Hồ sơ|Profile
 Hộ gia đình|Household
@@ -410,7 +410,7 @@ Chủ hộ / người phụ trách|Owner / contact
 Địa phương|Location
 Xã, huyện, tỉnh|Commune, district, province
 Loại hình|Type
-Gói dịch vụ (demo)|Service plan (demo)
+Gói dịch vụ (mô phỏng)|Service plan (demo)
 Mô tả|Description
 Thông tin sản xuất, mục tiêu...|Production details, goals...
 Ngày tạo:|Created:
@@ -425,7 +425,7 @@ Theo dõi tenant, thành viên, thiết bị và tình trạng triển khai.|Mon
 Tạo nông hộ|Create farm
 NÔNG KÝ · CONTROL PLANE|NÔNG KÝ · CONTROL PLANE
 Quản trị nông nghiệp tập trung|Centralized farm administration
-Quản lý workspace độc lập và sẵn sàng cho mô hình SaaS đa nông hộ.|Manage independent workspaces for a multi-tenant SaaS model.
+Quản lý không gian dữ liệu độc lập và sẵn sàng cho mô hình SaaS đa nông hộ.|Manage independent workspaces for a multi-tenant SaaS model.
 Nông hộ hoạt động|Active farms
 Tổng|Total
 nông hộ|farms
@@ -535,26 +535,26 @@ Sao lưu JSON|JSON backup
 Cần backup tự động, PITR, RTO/RPO và drill.|Requires automated backups, PITR, recovery objectives and drills.
 Cần metrics, traces, logs và alerting theo tenant.|Requires per-tenant metrics, traces, logs and alerts.
 Không nhập dữ liệu khách hàng hoặc thiết bị thực cho đến khi xác thực và kiểm thử tenant isolation phía server hoàn tất.|Do not enter real customer or device data until authentication and server-side tenant isolation have been verified.
-Cài đặt app trên thiết bị|Install app on your device
-Client PWA · Mở workspace nông hộ|Client PWA · Open farm workspace
-Đang chạy standalone|Running standalone
+Cài đặt ứng dụng trên thiết bị|Install app on your device
+Ứng dụng Nông Ký · Truy cập nông hộ|Client PWA · Open farm workspace
+Đang chạy như ứng dụng|Running standalone
 Trình duyệt|Browser
 Cài Nông Ký để truy cập nhanh từ màn hình chính. Dữ liệu nhật ký lưu trên thiết bị, chưa đồng bộ lên cloud.|Install Nông Ký for quick home-screen access. Journal data remains on your device, without cloud sync.
-Thông tin PWA|PWA information
+Thông tin ứng dụng|PWA information
 Cài Nông Ký|Install Nông Ký
-Đã cache giao diện|App shell cached
-Offline: đang chuẩn bị / chưa xác nhận|Offline cache: preparing / unconfirmed
-Đang online|Online
-Đang offline|Offline
+Đã lưu giao diện ngoại tuyến|App shell cached
+Đang chuẩn bị dữ liệu ngoại tuyến|Offline cache: preparing / unconfirmed
+Đang kết nối mạng|Online
+Đang ngoại tuyến|Offline
 Trên iOS: mở bằng Safari, chọn Chia sẻ → Thêm vào MH chính. Trên Android: dùng nút cài đặt hoặc menu trình duyệt.|On iOS, open Safari and use Share → Add to Home Screen. On Android, use Install or the browser menu.
 Cài Nông Ký trên điện thoại|Install Nông Ký on your phone
-Nhật ký nhà nông · Client PWA|Farm journal · Client PWA
+Nhật ký nhà nông · Ứng dụng Nông Ký|Farm journal · Client PWA
 Android / Chrome: mở menu ⋮ →|Android / Chrome: open menu ⋮ →
 Cài đặt ứng dụng|Install app
 hoặc Thêm vào màn hình chính.|or Add to Home Screen.
 iPhone / Safari: chọn Chia sẻ →|iPhone / Safari: select Share →
-Thêm vào MH chính|Add to Home Screen
-Mở icon Nông Ký để vào workspace đã chọn.|Open Nông Ký to access your selected workspace.
+Thêm vào màn hình chính|Add to Home Screen
+Mở biểu tượng Nông Ký để truy cập nông hộ đã chọn.|Open Nông Ký to access your selected workspace.
 Mở ứng dụng khi có mạng ít nhất một lần để tải cache. Dữ liệu lưu trên thiết bị, chưa có sync.|Open the app online at least once to cache it. Data stays on-device, without sync.
 Đã hiểu|Got it
 Đã lưu nhật ký|Entry saved
@@ -606,7 +606,7 @@ Khôi phục nông hộ?|Restore farm?
 Đã cài Nông Ký|Nông Ký installed
 Đã bỏ qua cài đặt|Installation dismissed
 Đã chấp nhận cài đặt|Installation accepted
-Nông Ký đang chạy ở chế độ standalone.|Nông Ký is running in standalone mode.
+Nông Ký đang chạy như ứng dụng độc lập.|Nông Ký is running in standalone mode.
 Mở menu trình duyệt để cài ứng dụng.|Open the browser menu to install.
 Xem tất cả|View all
 Xem theo ngày|View by date
@@ -619,6 +619,14 @@ công|workdays
 tấn|tonnes
 năm|year
 hoạt động|activities
+Thử nghiệm|Pilot
+Tiêu chuẩn|Standard
+Mã nông hộ|Farm ID
+Hồ sơ và chuyển nông hộ|Profile and switch farm
+Mô phỏng|Simulation
+Đang kết nối mạng|Online
+Đang ngoại tuyến|Offline
+Phiên bản 0.16.2 · Nông Ký|Version 0.16.2 · Nông Ký
 `.trim().split('\n').map(line=>{const i=line.indexOf('|');return [line.slice(0,i),line.slice(i+1)]}));
 const escapeRx=s=>s.replace(/[.*+?^$\{\}()|\[\]\\]/g,'\\$&');
 const phraseRx=new RegExp('(?<![\\p{L}\\p{N}_])(?:'+Object.keys(dictionary).sort((a,b)=>b.length-a.length).map(escapeRx).join('|')+')(?![\\p{L}\\p{N}_])','gu');

@@ -5,7 +5,7 @@ const roleDefinitions={
  worker:['Nhân viên','Ghi nhật ký và cập nhật công việc'],
  viewer:['Người xem','Xem báo cáo và chỉ số']
 };
-const planLabels={pilot:'Pilot',standard:'Standard',enterprise:'Enterprise'};
+const planLabels={pilot:'Thử nghiệm',standard:'Tiêu chuẩn',enterprise:'Doanh nghiệp'};
 let adminMode=false;
 function ensureEnterprise(){
  if(!Array.isArray(tenantStore.audit))tenantStore.audit=[];

@@ -59,7 +59,7 @@ function opsNotifications(){
  if(!admin&&tenantStore.active!=='ea-kao')return [];
  const s=opsData,at=m=>s.date+'T'+simClock(m)+':00+07:00';
  return admin?s.journal.map(j=>({id:'drive:'+j.id,kind:'activity',level:'info',title:opsLabel(j.code),body:opsLang('Nhật ký demo đã đồng bộ','Synced demo activity'),at:at(j.minute),route:'audit'})):
- [...s.tasks.filter(t=>!t.done).map(t=>({id:'drive:'+t.id,kind:'tasks',level:'info',title:opsLabel(t.code),body:opsLang('Công việc mẫu · Google Drive','Demo task · Google Drive'),at:at(t.created),route:'journal'})),...s.inspections.map(d=>({id:'drive:'+d.id,kind:'activity',level:'info',title:opsLang('Phiếu kiểm tra mẫu','Sample crop inspection'),body:opsLang('Chờ kiểm tra · không có kết luận AI','Review pending · no AI inference'),at:at(d.minute),route:'diagnosis'}))];
+ [...s.tasks.filter(t=>!t.done).map(t=>({id:'drive:'+t.id,kind:'tasks',level:'info',title:opsLabel(t.code),body:opsLang('Công việc mô phỏng · Google Drive','Demo task · Google Drive'),at:at(t.created),route:'journal'})),...s.inspections.map(d=>({id:'drive:'+d.id,kind:'activity',level:'info',title:opsLang('Phiếu kiểm tra mẫu','Sample crop inspection'),body:opsLang('Chờ kiểm tra · không có kết luận AI','Review pending · no AI inference'),at:at(d.minute),route:'diagnosis'}))];
 }
 async function opsRefresh(force=false){
  demoHistoryLoad(force);if(opsFetching||(!force&&Date.now()-opsChecked<300000))return;opsFetching=true;opsChecked=Date.now();
