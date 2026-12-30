@@ -24,7 +24,7 @@ function notifItems(){
  }else{
   for(const a of deviceAlerts())out.push({id:'sensor:'+a.device+':'+a.at+':'+a.text.split(' ')[0],kind:'alerts',level:'warning',title:a.name,body:a.text+' · '+(a.source==='simulation'?nText('Dữ liệu mô phỏng','Simulated data'):nText('Bản đo nhập tay','Manual reading')),at:a.at,route:'iot'});
   for(const t of db.tasks.filter(t=>!t.done).slice(0,30))out.push({id:'task:'+t.id,kind:'tasks',level:'info',title:t.name,body:nText('Công việc chưa hoàn thành','Pending farm task')+' · '+plotName(t.plot),route:'farm'});
-  if(typeof diagnosisHistory==='function')for(const d of diagnosisHistory().slice(0,10))out.push({id:'diagnosis:'+d.id,kind:'activity',level:'info',title:nText('Phiếu kiểm tra cây trồng','Crop inspection saved'),body:diagCropLabel(d.crop)+' · '+nText('Kết quả sàng lọc mô phỏng','Mock triage result'),at:d.at,route:'diagnosis'});
+  if(typeof diagnosisHistory==='function')for(const d of diagnosisHistory().slice(0,10))out.push({id:'diagnosis:'+d.id,kind:'activity',level:'info',title:nText('Phiếu kiểm tra cây trồng','Crop inspection saved'),body:diagCropLabel(d.crop)+' · '+(d.source==='deepseek'?'DeepSeek Flash':nText('Kết quả sàng lọc mô phỏng','Mock triage result')),at:d.at,route:'diagnosis'});
  }
  if(typeof opsNotifications==='function')out.push(...opsNotifications());
  out.push({id:'system:mock-v09',kind:'system',level:'info',title:nText('Môi trường mô phỏng','Mock environment'),body:adminMode?nText('Dữ liệu quản trị lưu riêng trên trình duyệt; chưa đồng bộ Client.','Admin mock data is local; not synchronized with Client.'):nText('Thông báo dựa trên dữ liệu lưu trên thiết bị, chưa có thông báo đẩy.','Notifications use local device data; push is not connected.'),route:adminMode?'governance':'settings'});

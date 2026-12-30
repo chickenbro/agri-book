@@ -18,7 +18,7 @@ function opsPeriod(){
 }
 function opsMount(){
  const admin=window.__AGRI_KIND==='admin',p=opsPage(),root=admin?document.querySelector('.admin-content'):document.querySelector('.client-content');if(!p||!root)return;
- let box=root.querySelector('[data-ops-panel]');if(!box){box=document.createElement('section');box.className='card ops-panel';box.dataset.opsPanel='';const first=root.querySelector(admin?'.admin-heading':'.top');if(first)first.after(box);else root.prepend(box)}
+ let box=root.querySelector('[data-ops-panel]');if(!box){box=document.createElement('section');box.className='card ops-panel';box.dataset.opsPanel='';root.append(box)}
  const L=opsLang;
  const titles={journal:L('Nhật ký & công việc','Journal & tasks'),farm:L('Lô canh tác & mẫu đất','Plots & soil samples'),finance:L('Thu chi nông trại','Farm cashflow'),diagnosis:L('Phiếu kiểm tra cây trồng','Crop inspection records'),tenants:L('Hồ sơ nông hộ mẫu','Demo tenant profile'),members:L('Thành viên mẫu','Demo member roles'),audit:L('Nhật ký sự kiện đồng bộ','Synced audit activity')};
  const head='<div class="sim-header"><div><h2>'+titles[p]+'</h2><p>'+L('Dữ liệu mẫu từ Google Drive · chỉ đọc','Sample data from Google Drive · read-only')+'</p></div><button type="button" class="btn outline" data-ops-refresh>'+L('Làm mới','Refresh')+'</button></div>';

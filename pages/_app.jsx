@@ -4,8 +4,8 @@ import {useEffect} from "react";
 import {signOut} from "next-auth/react";
 import RoutePage from "../components/RoutePage";
 const KIND = "client";
-const VERSION = "0.14.0";
-const scripts = ["routing","mock-store","auth-ui","pagination","covers","i18n","platform","knowledge","client-core","pwa","ux","iot","notifications","diagnosis","history","simulation","operations","finance","app"];
+const VERSION = "0.15.0";
+const scripts = ["routing","mock-store","auth-ui","pagination","covers","i18n","platform","knowledge","client-core","pwa","ux","iot","notifications","diagnosis","history","simulation","operations","finance","ai-live","app"];
 let bootPromise;
 function boot(){
   if(!bootPromise) bootPromise = scripts.reduce((chain,name)=>chain.then(()=>new Promise((resolve,reject)=>{
