@@ -1,12 +1,12 @@
 {
   "name": "agri-book",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "N\u00f4ng K\u00fd client Next.js Pages Router mock",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "test": "node tests/platform.test.cjs && node tests/routes.test.cjs && node tests/pwa.test.cjs && node tests/simulation.test.cjs"
+    "test": "node tests/platform.test.cjs && node tests/routes.test.cjs && node tests/pwa.test.cjs && node tests/simulation.test.cjs && node tests/operations.test.cjs"
   },
   "keywords": [],
   "author": "",

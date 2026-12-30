@@ -26,6 +26,7 @@ function notifItems(){
   for(const t of db.tasks.filter(t=>!t.done).slice(0,30))out.push({id:'task:'+t.id,kind:'tasks',level:'info',title:t.name,body:nText('Công việc chưa hoàn thành','Pending farm task')+' · '+plotName(t.plot),route:'farm'});
   if(typeof diagnosisHistory==='function')for(const d of diagnosisHistory().slice(0,10))out.push({id:'diagnosis:'+d.id,kind:'activity',level:'info',title:nText('Phiếu kiểm tra cây trồng','Crop inspection saved'),body:diagCropLabel(d.crop)+' · '+nText('Kết quả sàng lọc mô phỏng','Mock triage result'),at:d.at,route:'diagnosis'});
  }
+ if(typeof opsNotifications==='function')out.push(...opsNotifications());
  out.push({id:'system:mock-v09',kind:'system',level:'info',title:nText('Môi trường mô phỏng','Mock environment'),body:adminMode?nText('Dữ liệu quản trị lưu riêng trên trình duyệt; chưa đồng bộ Client.','Admin mock data is local; not synchronized with Client.'):nText('Thông báo dựa trên dữ liệu lưu trên thiết bị, chưa có thông báo đẩy.','Notifications use local device data; push is not connected.'),route:adminMode?'governance':'settings'});
  return out.sort((a,b)=>(b.level==='warning')-(a.level==='warning')||(b.at||'').localeCompare(a.at||''));
 }

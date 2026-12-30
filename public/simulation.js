@@ -3,7 +3,7 @@ let simulationData=null,simulationError=false,simulationFetching=false,simulatio
 function simClock(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function simulationMount(){
  const admin=window.__AGRI_KIND==='admin',root=admin?document.querySelector('.admin-content'):document.querySelector('.client-content');
- const visible=admin?['overview','fleet'].includes(adminScreen):tenantStore.active==='ea-kao'&&['home','iot'].includes(screen);
+ const visible=admin?adminScreen==='fleet':tenantStore.active==='ea-kao'&&screen==='iot';
  if(!root||!visible)return;
  let box=root.querySelector('[data-simulation-panel]');if(!box){box=document.createElement('section');box.className='card sim-panel';box.setAttribute('data-simulation-panel','');const first=root.querySelector(admin?'.admin-heading':'.top');if(first)first.after(box);else root.prepend(box)}
  const lang=typeof locale!=='undefined'&&locale==='en',L=(vi,en)=>lang?en:vi;
