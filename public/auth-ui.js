@@ -1,0 +1,2 @@
+function authAccountMarkup(){const a=typeof window!=='undefined'&&window.__AGRI_ACCOUNT;return a?'<button class="auth-account-btn" data-authlogout title="'+E(a.email)+' · Đăng xuất" aria-label="Đăng xuất"><span>'+E((a.name||a.email).charAt(0).toUpperCase())+'</span><small>Đăng xuất</small></button>':''}
+if(typeof document!=='undefined')document.addEventListener('click',e=>{if(e.target.closest?.('[data-authlogout]'))window.__AGRI_LOGOUT?.()});

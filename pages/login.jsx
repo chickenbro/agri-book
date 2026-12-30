@@ -1,0 +1,14 @@
+import Head from 'next/head';
+import {useEffect,useState} from 'react';
+import {signIn} from 'next-auth/react';
+import {useRouter} from 'next/router';
+const fallback='/workspace';
+const admin=false;
+function safeNext(v){return typeof v==='string'&&v.startsWith('/')&&!v.startsWith('//')&&!v.includes('\\')&&!/[\x00-\x20]/.test(v)&&!v.startsWith('/api/')&&!v.startsWith('/login')?v:fallback}
+export default function Login(){
+ const router=useRouter(),[status,setStatus]=useState(null),[busy,setBusy]=useState(false),[failed,setFailed]=useState(false);
+ useEffect(()=>{let on=true;fetch('/api/auth/status',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(!on)return;setStatus(v);if(v.authenticated&&router.isReady)location.replace(safeNext(router.query.next))}).catch(()=>{if(on)setFailed(true)});return()=>{on=false}},[router.isReady,router.query.next]);
+ useEffect(()=>{if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").then(r=>r.update()).catch(()=>{})},[]);
+ async function login(){if(busy||!status?.configured)return;setBusy(true);try{await signIn('google',{callbackUrl:safeNext(router.query.next)})}catch{setBusy(false);setFailed(true)}}
+ return <><Head><title>Đăng nhập · Agri-Book{admin?' Admin':''}</title><link rel="manifest" href="/manifest.webmanifest"/><meta name="theme-color" content="#174b35"/></Head><main className="auth-layout"><section className="auth-photo"><div className="auth-photo-copy"><span>NÔNG KÝ</span><h1>Canh tác thông minh.<br/>Quản lý dễ dàng.</h1><p>Agri-Book · Nông nghiệp số</p></div></section><section className="auth-form-side"><div className="auth-card"><div className="auth-brand"><img src="/icon.svg" alt=""/><div><strong>Agri-Book</strong><small>{admin?'Platform Administration':'Không gian nông hộ'}</small></div></div><h1>Chào mừng trở lại</h1><p>Đăng nhập bằng tài khoản Google để tiếp tục{admin?' vào trang quản trị':' quản lý nông trại'}.</p>{router.query.error&&<div className="auth-alert" role="alert">{router.query.error==='AccessDenied'?'Tài khoản Google này chưa được cấp quyền truy cập.':'Không thể đăng nhập. Vui lòng thử lại.'}</div>}{failed&&<div className="auth-alert" role="alert">Không thể kiểm tra phiên đăng nhập. Vui lòng tải lại trang.</div>}{status&&!status.configured&&<div className="auth-alert" role="status">Google OAuth chưa được cấu hình trên Vercel. Liên hệ quản trị viên để kích hoạt.</div>}<button className="auth-google" onClick={login} disabled={busy||!status?.configured}><span className="auth-google-icon">G</span>{busy?'Đang chuyển đến Google…':!status&&!failed?'Đang kiểm tra…':'Tiếp tục với Google'}</button><p className="auth-security">Đăng nhập an toàn qua Google OAuth 2.0. Không lưu mật khẩu Gmail.</p>{admin&&<p className="auth-security">Chỉ tài khoản quản trị được cấp quyền mới có thể truy cập.</p>}</div><small className="auth-footer">© Agri-Book · Nông Ký</small></section></main></>
+}

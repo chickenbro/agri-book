@@ -3,6 +3,8 @@
  */
 const mockStore=Object.freeze({
  mode:'local-mock',
- read(key){const raw=localStorage.getItem(key);return raw===null?null:JSON.parse(raw)},
- write(key,value){localStorage.setItem(key,JSON.stringify(value))}
+ read(key){const raw=localStorage.getItem(mockStorageKey(key));return raw===null?null:JSON.parse(raw)},
+ write(key,value){localStorage.setItem(mockStorageKey(key),JSON.stringify(value))}
 });
+
+function mockStorageKey(key){const scope=typeof window!=="undefined"&&window.__AGRI_ACCOUNT?.scope;return scope?"agri-user:"+scope+":"+key:key}

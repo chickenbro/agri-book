@@ -1,18 +1,19 @@
 {
   "name": "agri-book",
-  "version": "0.13.0",
-  "description": "N\u00f4ng K\u00fd client Next.js Pages Router mock",
+  "version": "0.14.0",
+  "description": "Nông Ký client Next.js Pages Router mock",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "test": "node tests/covers.test.cjs && node tests/platform.test.cjs && node tests/routes.test.cjs && node tests/pwa.test.cjs && node tests/simulation.test.cjs && node tests/operations.test.cjs && node tests/history.test.cjs"
+    "test": "node tests/auth.test.cjs && node tests/covers.test.cjs && node tests/platform.test.cjs && node tests/routes.test.cjs && node tests/pwa.test.cjs && node tests/simulation.test.cjs && node tests/operations.test.cjs && node tests/history.test.cjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "next": "16.5.3",
+    "next-auth": "4.24.15",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -1,5 +1,5 @@
 /* Browser-local durable media store; no upload to a public unauthenticated server. */
-const COVER_DEFAULT='/farm.jpg',COVER_DB='agribook-media-v1',COVER_MAX_BYTES=10*1024*1024;
+const COVER_DEFAULT='/farm.jpg',COVER_DB='agribook-media-v1'+(typeof window!=='undefined'&&window.__AGRI_ACCOUNT?.scope?'-'+window.__AGRI_ACCOUNT.scope:''),COVER_MAX_BYTES=10*1024*1024;
 let coverDatabase;
 const coverCache=new Map(),coverPending=new Map(),coverFormState=new WeakMap();
 function coverKey(kind,id){if(!['farm','blog'].includes(kind)||typeof id!=='string'||!id||id.length>180)throw Error('INVALID_MEDIA_ID');return kind+':'+id}

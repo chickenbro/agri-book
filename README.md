@@ -16,3 +16,10 @@ Read docs/backend-contract.md and docs/ANTIGRAVITY-BACKEND-PROMPT.md. Contract i
 ## v0.9 UX
 Route transitions and progress, reduced motion support, severity-aware toast, local notification inbox with read state and actionable links. No push or live alerts.
 Photo-based crop inspection flow with local image preview, selected-symptom mock triage and per-tenant report history. No AI image inference, server upload or actual disease diagnosis. Photos are not retained in history.
+
+
+## Google OAuth (required)
+
+Set production Vercel environment variables `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXTAUTH_SECRET` (unique random secret per app), and `NEXTAUTH_URL=https://agri-book-henna.vercel.app`. Register `https://agri-book-henna.vercel.app/api/auth/callback/google` in Google Cloud OAuth Web client redirect URIs. Verified Google users get separate browser-local mock data namespaces. Legacy anonymous mock data is not automatically imported. Opening the PWA requires online authentication.
+
+All app routes and data APIs require authentication. Missing OAuth configuration fails closed. Tables default to 10 rows per page, with 25 and 50 row options.
