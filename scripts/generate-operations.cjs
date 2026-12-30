@@ -20,8 +20,22 @@ if(stop){journal.push([id('water'),stop.minute,'A','water',-18000,'water']);task
 else if(tele.scenario==='rain'){journal.push([id('rain'),810,'B','care',0,'rain']);}
 if(Number(date.slice(-2))%5===0){journal.push([id('sale'),930,'A','sale',760000,'sale']);}
 const inspections=Number(date.slice(-2))%3===0?[[id('case'),450,'A','yellow','review',id('inspect')]]:[];
+if(process.argv.includes('--rich')){
+ const n=Number(date.slice(-2)),p=n%2?'A':'B';
+ const activities=[['prune','prune',-85000],['weed','care',-90000],['fertilize','fertilizer',-280000],['harvest','harvest',-210000],['maintain','other',-75000],['supply','other',-120000]];
+ const [code,type,amount]=activities[n%activities.length];
+ journal.push([id(code),570,p,type,amount,code]);
+ tasks.push([id('task-'+code),p,code,360,570,570,id(code)]);
+ journal.push([id('field-check'),720,p,'care',0,'field-check']);
+ tasks.push([id('task-field-check'),p,'field-check',420,720,720,id('field-check')]);
+ if(n%3===1){journal.push([id('transport'),840,p,'other',-55000,'transport']);}
+ if(n%4===2){journal.push([id('harvest-extra'),900,p,'harvest',-185000,'harvest']);}
+ if(n%4===0&&n%5!==0){journal.push([id('sale-extra'),960,p,'sale',820000+n*17000,'sale']);}
+ if(n%2===0&&!inspections.length){const symptoms=['spots','wilt','insect','root'];inspections.push([id('case'),450,p,symptoms[n%4],'review',id('inspect')]);}
+}
 const sample=tele.readings.find(r=>r.deviceId==='SIM-S1'&&r.timestamp.includes('T07:00:00')&&r.pH!==null&&r.ec!==null);
 const nutrients=sample?[[id('sample'),420,'A',sample.pH,sample.ec]]:[];
+if(process.argv.includes('--rich')){const b=tele.readings.find(r=>r.deviceId==='SIM-S3'&&r.timestamp.includes('T07:30:00')&&r.pH!==null&&r.ec!==null);if(b)nutrients.push([id('sample-b'),450,'B',b.pH,b.ec]);}
 journal.sort((a,b)=>a[1]-b[1]);
 const compact={schema:1,source:'SIMULATED',date,tenantId,scenario:tele.scenario,plots,members,journal,tasks,inspections,nutrients};
 const dateTime=m=>m===null?null:date+'T'+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+':00+07:00';

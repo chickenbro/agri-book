@@ -1,5 +1,5 @@
-const CACHE='nongky-v11';
-const CORE=['/offline-shell.html',...['routing','mock-store','app','platform','i18n','knowledge','client-core','pwa','ux','iot','notifications','diagnosis','simulation','operations'].map(n=>'/'+n+'.js?v=0.11.0'),'/style.css?v=0.11.0','/manifest.webmanifest','/icon.svg','/farm.jpg','/icon-192.png','/icon-512.png','/icon-maskable.png'];
+const CACHE='nongky-v12';
+const CORE=['/offline-shell.html',...['routing','mock-store','app','platform','i18n','knowledge','client-core','pwa','ux','iot','notifications','diagnosis','history','simulation','operations'].map(n=>'/'+n+'.js?v=0.12.0'),'/style.css?v=0.12.0','/manifest.webmanifest','/icon.svg','/farm.jpg','/icon-192.png','/icon-512.png','/icon-maskable.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('nongky-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
