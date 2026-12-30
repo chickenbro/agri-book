@@ -3,8 +3,8 @@ import {useRouter} from "next/router";
 import {useEffect} from "react";
 import RoutePage from "../components/RoutePage";
 const KIND = "client";
-const VERSION = "0.12.0";
-const scripts = ["routing","mock-store","i18n","platform","knowledge","client-core","pwa","ux","iot","notifications","diagnosis","history","simulation","operations","app"];
+const VERSION = "0.13.0";
+const scripts = ["routing","mock-store","covers","i18n","platform","knowledge","client-core","pwa","ux","iot","notifications","diagnosis","history","simulation","operations","app"];
 let bootPromise;
 function boot(){
   if(!bootPromise) bootPromise = scripts.reduce((chain,name)=>chain.then(()=>new Promise((resolve,reject)=>{
