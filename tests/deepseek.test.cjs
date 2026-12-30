@@ -7,3 +7,4 @@ assert.equal(d.createRequest({mode:'diagnosis',image:'data:image/png;base64,AAAA
 const gif='data:image/png;base64,'+Buffer.from([137,80,78,71,13,10,26,10,0,0,0,0]).toString('base64');
 assert.equal(d.createRequest({mode:'diagnosis',image:gif,crop:'coffee'}).at(-1).content[1].type,'image_url');
 console.log('PASS: DeepSeek message constraints, image validation, allowlist, vision request format');
+const {aiMarkdown}=require('../public/ai-live.js');const rendered=aiMarkdown('## Quan sát\n- **Vàng lá**\n- *Nhẹ*\n\n<script>alert(1)</script>');assert(rendered.includes('<h3>Quan sát</h3>'));assert(rendered.includes('<ul><li><strong>Vàng lá</strong></li>'));assert(rendered.includes('&lt;script&gt;'));assert(!rendered.includes('<script>'));assert.equal(d.tokenLimit('diagnosis'),650);assert.equal(d.tokenLimit('chat'),850);console.log('PASS concise AI token budgets and escaped Markdown formatting');

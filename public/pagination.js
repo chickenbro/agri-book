@@ -18,3 +18,15 @@ function paginateTables(){
  });
 }
 if(typeof module!=='undefined')module.exports={TABLE_PAGE_SIZE};
+
+/* Calendar periods: the chosen date anchors day, trailing 7 days, calendar month and year. */
+function datePeriod(mode,anchor){
+ const d=new Date(anchor+'T12:00:00Z'),iso=x=>x.toISOString().slice(0,10);
+ if(mode==='7'){d.setUTCDate(d.getUTCDate()-6);return [iso(d),anchor]}
+ if(mode==='month')return [anchor.slice(0,7)+'-01',iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0,12)))];
+ if(mode==='year')return [anchor.slice(0,4)+'-01-01',anchor.slice(0,4)+'-12-31'];
+ return [anchor,anchor];
+}
+function inDatePeriod(date,mode,anchor){const [from,to]=datePeriod(mode,anchor);return date>=from&&date<=to}
+function periodButtons(key,value){return '<div class="period-tabs" role="group" aria-label="Khoảng thời gian">'+[['day','Ngày','Day'],['7','7 ngày','7 days'],['month','Tháng','Month'],['year','Năm','Year']].map(([id,vi,en])=>'<button type="button" data-'+key+'="'+id+'" class="'+(value===id?'active':'')+'" aria-pressed="'+(value===id)+'">'+(locale==='en'?en:vi)+'</button>').join('')+'</div>'}
+if(typeof module!=='undefined')Object.assign(module.exports,{datePeriod,inDatePeriod});

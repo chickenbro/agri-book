@@ -1,5 +1,5 @@
-const CACHE='nongky-v15';
-const CORE=['/offline-shell.html',...['routing','mock-store','auth-ui','pagination','covers','app','platform','i18n','knowledge','client-core','pwa','ux','iot','notifications','diagnosis','history','simulation','operations','finance','ai-live'].map(n=>'/'+n+'.js?v=0.15.0'),'/style.css?v=0.15.0','/manifest.webmanifest','/icon.svg','/farm.jpg','/icon-192.png','/icon-512.png','/icon-maskable.png'];
+const CACHE='nongky-v16';
+const CORE=['/offline-shell.html',...['routing','mock-store','auth-ui','pagination','covers','app','platform','i18n','knowledge','client-core','pwa','ux','iot','notifications','diagnosis','history','simulation','operations','finance','ai-live'].map(n=>'/'+n+'.js?v=0.16.0'),'/style.css?v=0.16.0','/manifest.webmanifest','/icon.svg','/farm.jpg','/icon-192.png','/icon-512.png','/icon-maskable.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('nongky-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

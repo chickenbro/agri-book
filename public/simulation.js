@@ -1,5 +1,5 @@
 /* Daily synthetic Drive archive projection, separate from local user data. */
-let simulationData=null,simulationError=false,simulationFetching=false,simulationChecked=0,simSelected="today";
+let simulationData=null,simulationError=false,simulationFetching=false,simulationChecked=0,simSelected="today",simPeriod="day";
 function simClock(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function simulationMount(){
  const admin=window.__AGRI_KIND==='admin',root=admin?document.querySelector('.admin-content'):document.querySelector('.client-content');
@@ -10,9 +10,15 @@ function simulationMount(){
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const head='<div class="sim-header"><div><div class="sim-eyebrow">GOOGLE DRIVE · SIMULATED</div><h2>'+L('Lịch sử cảm biến','Sensor history')+'</h2><p>'+L('Kho lưu trữ riêng · 4 cảm biến ảo · không điều khiển thiết bị thật','Private archive · 4 virtual sensors · no real device commands')+'</p></div><button class="btn outline" type="button" data-sim-refresh>'+L('Làm mới','Refresh')+'</button></div>';
  const history=demoHistory?.days||[],historic=history.find(d=>d.date===simSelected);
- const selector='<div class="ops-range"><label>'+L('Ngày đo','Reading date')+' <select aria-label="'+L('Ngày đo','Reading date')+'" data-sim-date><option value="today" '+(simSelected==='today'?'selected':'')+'>'+L('Hôm nay','Today')+'</option>'+history.slice().reverse().map(d=>'<option value="'+esc(d.date)+'" '+(simSelected===d.date?'selected':'')+'>'+esc(d.date)+'</option>').join('')+'</select></label><small>'+history.length+' '+L('ngày lịch sử','historical days')+'</small></div>';
+ const selector='<div class="ops-range">'+periodButtons('simperiod',simPeriod)+'<label>'+L('Ngày đo','Reading date')+' <select aria-label="'+L('Ngày đo','Reading date')+'" data-sim-date><option value="today" '+(simSelected==='today'?'selected':'')+'>'+L('Hôm nay','Today')+'</option>'+history.slice().reverse().map(d=>'<option value="'+esc(d.date)+'" '+(simSelected===d.date?'selected':'')+'>'+esc(d.date)+'</option>').join('')+'</select></label><small>'+history.length+' '+L('ngày lịch sử','historical days')+'</small></div>';
  const selected=historic?{date:historic.date,scenario:historic.scenario,...historic.telemetry,stale:false}:simulationData;
- if(!selected){box.innerHTML=head+selector+'<div class="sim-status">'+(simulationError?L('Chưa đồng bộ được. Vui lòng thử lại.','Snapshot unavailable. Try again.'):L('Đang tải bản ghi từ kho mô phỏng…','Loading simulation snapshot…'))+'</div>';return}
+ if(!selected&&simPeriod==='day'){box.innerHTML=head+selector+'<div class="sim-status">'+(simulationError?L('Chưa đồng bộ được. Vui lòng thử lại.','Snapshot unavailable. Try again.'):L('Đang tải bản ghi từ kho mô phỏng…','Loading simulation snapshot…'))+'</div>';return}
+ if(simPeriod!=='day'){
+  const anchor=simSelected==='today'?demoICTDate():simSelected,entries=history.filter(d=>inDatePeriod(d.date,simPeriod,anchor)).map(d=>({date:d.date,slots:d.telemetry.slots}));if(simulationData&&inDatePeriod(simulationData.date,simPeriod,anchor)&&!entries.some(d=>d.date===simulationData.date))entries.push({date:simulationData.date,slots:simulationData.slots});entries.sort((a,b)=>a.date.localeCompare(b.date));
+  const values=entries.map(d=>{const readings=d.slots.flatMap(x=>x.slice(3,7)).filter(x=>x!==null);return {date:d.date,avg:readings.length?readings.reduce((a,b)=>a+b,0)/readings.length:null}});
+  const [from,to]=datePeriod(simPeriod,anchor);
+  box.innerHTML=head+selector+'<div class="sim-status">'+esc(from)+' — '+esc(to)+' · '+entries.length+' '+L('ngày có dữ liệu','days with data')+'</div><h3>'+L('Độ ẩm đất trung bình theo ngày','Daily average soil moisture')+'</h3>'+(values.length?'<div class="sim-chart" aria-label="Daily soil moisture">'+values.map(d=>'<span title="'+esc(d.date)+' · '+(d.avg===null?'—':d.avg.toFixed(1)+'%')+'" style="height:'+(d.avg??0)+'%"></span>').join('')+'</div><div class="sim-axis"><span>'+esc(values[0].date)+'</span><span>'+esc(values.at(-1).date)+'</span></div><div class="table-wrap"><table><thead><tr><th>'+L('Ngày','Date')+'</th><th>'+L('Độ ẩm trung bình','Average moisture')+'</th></tr></thead><tbody>'+values.slice().reverse().map(d=>'<tr><td>'+esc(d.date)+'</td><td>'+(d.avg===null?'—':d.avg.toFixed(1)+'%')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">'+L('Chưa có dữ liệu trong kỳ.','No data in period.')+'</div>');paginateTables();return;
+ }
  const s=selected,v=s.slots.at(-1),scenario={normal:L('Bình thường','Normal'),dry:L('Khô hạn','Dry'),rain:L('Mưa','Rain'),offline:L('Mất kết nối','Offline')}[s.scenario]||s.scenario;
  const moist=v.slice(3,7).filter(x=>x!==null),average=moist.length?(moist.reduce((a,b)=>a+b,0)/moist.length).toFixed(1):'—';
  const metric=(label,val)=>'<div class="sim-metric"><small>'+label+'</small><strong>'+esc(val)+'</strong></div>';
@@ -27,6 +33,6 @@ async function simulationRefresh(force=false){
  simulationFetching=true;simulationChecked=Date.now();
  try{const r=await fetch('/api/simulation',{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();const s=await r.json();if(s.source!=='SIMULATED'||!s.slots?.length)throw Error();simulationData=s;simulationError=false}catch{simulationError=true}finally{simulationFetching=false;simulationMount()}
 }
-document.addEventListener('click',e=>{if(e.target.closest('[data-sim-refresh]'))simulationRefresh(true)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-simperiod]');if(b){simPeriod=b.dataset.simperiod;simulationMount()}else if(e.target.closest('[data-sim-refresh]'))simulationRefresh(true)});
 document.addEventListener('change',e=>{if(e.target.matches('[data-sim-date]')){simSelected=e.target.value;simulationMount()}});
 setInterval(()=>{if(document.querySelector('[data-simulation-panel]')&&!document.hidden)simulationRefresh()},300000);
